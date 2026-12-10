@@ -1,0 +1,180 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e2e6eb;
+  --navy: #173a63;
+  --bar: #1f5f8b;
+  --accent: #e8792b;
+  --danger: #c0392b;
+  --primary: #2456d3;
+  --lane-bg: #eceef1;
+  --label-w: 170px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+/* Pas de recalage automatique du défilement par le navigateur : la ligne en cours d'édition reste en place */
+html, body { overflow-anchor: none; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+button, input, select { font: inherit; color: inherit; }
+
+/* ---------- Barre du haut ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+.logo { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; flex: none; }
+.title-input { font-size: 18px; font-weight: 700; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px; background: transparent; width: min(440px, 55vw); }
+.title-input:hover, .title-input:focus { border-color: var(--line); outline: none; background: #fff; }
+.status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a35a; }
+.status.err { color: var(--danger); }
+.status.err::before { background: var(--danger); }
+.spacer { flex: 1; }
+
+/* ---------- Boutons ---------- */
+.btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #f0f2f5; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.danger { color: var(--danger); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.icon-btn { border: none; background: none; cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1; padding: 6px 7px; border-radius: 6px; }
+.icon-btn:hover { background: #eef0f3; color: var(--text); }
+.icon-btn.del:hover { color: var(--danger); }
+.icon-btn:disabled { opacity: .3; cursor: default; background: none; }
+select { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: #fff; }
+
+/* ---------- Mise en page ---------- */
+main { padding: 16px 20px 80px; max-width: 1700px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+.card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-head h2 { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Frise ---------- */
+/* La section Planning reste figée sous la barre du haut pendant qu'on fait défiler l'éditeur */
+/* top = hauteur du bandeau + marge haute de <main> (16px) : la section ne bouge pas du tout au défilement */
+.planning-card { position: sticky; top: calc(var(--topbar-h, 55px) + 16px); z-index: 15; box-shadow: 0 6px 16px -8px rgba(15, 30, 60, .25); }
+/* Masque l'espace entre le bandeau et le planning pour que rien n'y défile */
+.planning-card::before { content: ""; position: absolute; left: -1px; right: -1px; top: -17px; height: 17px; background: var(--bg); }
+.chart-scroll { overflow: auto; max-height: calc(55vh - 60px); border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.chart { position: relative; padding-bottom: 4px; }
+.row { display: flex; }
+.side { flex: 0 0 var(--label-w); width: var(--label-w); position: sticky; left: 0; z-index: 4; background: #fff; }
+.area { position: relative; flex: 0 0 auto; }
+
+/* Jalons */
+.ms { position: absolute; padding-left: 16px; white-space: nowrap; cursor: pointer; z-index: 3; }
+.ms .ms-icon { position: absolute; left: -8px; top: 0; line-height: 0; }
+.ms-name { font-size: 12px; font-weight: 700; line-height: 15px; }
+.ms-date { font-size: 11px; color: var(--muted); }
+.ms:hover .ms-name { text-decoration: underline; }
+
+/* Axe du temps */
+.years { height: 24px; }
+.year { position: absolute; bottom: 2px; font-weight: 800; color: var(--accent); font-size: 15px; padding-left: 2px; white-space: nowrap; }
+.months { height: 24px; background: var(--navy); border-radius: 4px; }
+.month { position: absolute; top: 0; height: 100%; border-left: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 11px; padding: 5px 0 0 6px; overflow: hidden; white-space: nowrap; }
+.month:first-child { border-left: none; }
+.weeks { height: 20px; background: #dde5ef; }
+.week { position: absolute; top: 0; height: 100%; border-left: 1px solid #fff; font-size: 11px; font-weight: 600; color: var(--navy); padding: 3px 0 0 4px; overflow: hidden; white-space: nowrap; }
+.days { height: 30px; background: #f5f7fa; border-bottom: 1px solid var(--line); }
+.day { position: absolute; top: 0; height: 100%; border-left: 1px solid var(--line); font-size: 11px; text-align: center; line-height: 13px; padding-top: 2px; overflow: hidden; }
+.day small { display: block; font-size: 10px; color: var(--muted); }
+.day.we { background: #e4e8ee; color: var(--muted); }
+
+/* Phases et tâches */
+.lane { border-top: 3px solid #fff; }
+.phase-label { display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 600; padding: 8px 10px; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.phase-label { cursor: pointer; user-select: none; }
+.phase-label:hover { filter: brightness(1.12); }
+.phase-label.focused { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55); }
+.focus-pill { border: none; background: #e5edfb; color: var(--primary); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: pre; }
+.focus-pill:hover { background: #d6e2fa; }
+.focus-pill[hidden] { display: none; }
+.lane-area { background: var(--lane-bg); }
+.task { position: absolute; cursor: pointer; z-index: 3; }
+.task-name { font-size: 11px; font-weight: 600; white-space: nowrap; line-height: 14px; margin-bottom: 2px; }
+.task-bar { height: 10px; background: var(--bar); clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); }
+.task-dates { font-size: 10px; color: var(--muted); white-space: nowrap; margin-top: 3px; }
+.task:hover .task-bar { filter: brightness(1.3); }
+.task:hover .task-name { text-decoration: underline; }
+
+/* Lignes verticales (grille, jalons, aujourd'hui) */
+.overlay { position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 2; }
+.vline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid rgba(23,58,99,.08); }
+.vline.strong { border-left-color: rgba(23,58,99,.22); }
+.vline.ms-line { border-left: 1px dashed var(--accent); opacity: .6; }
+.vline.today { border-left: 2px solid var(--danger); }
+.today-tag { position: absolute; bottom: 2px; left: 4px; font-size: 10px; color: #fff; background: var(--danger); border-radius: 3px; padding: 1px 4px; white-space: nowrap; }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+
+/* ---------- Éditeur ---------- */
+.group { border: 1px solid var(--line); border-left: 4px solid var(--c, var(--primary)); border-radius: 10px; margin-bottom: 14px; background: #fafbfc; }
+.group-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: #fff; border-radius: 10px 10px 0 0; flex-wrap: wrap; }
+.group-body { padding: 4px 10px 8px; }
+.group-title { font-weight: 700; font-size: 15px; padding: 5px 8px; }
+.count { font-size: 12px; color: var(--muted); background: #eef0f3; border-radius: 10px; padding: 1px 8px; }
+.color { width: 30px; height: 30px; padding: 0; border: none; background: none; cursor: pointer; flex: none; }
+.text-input { border: 1px solid transparent; border-radius: 6px; padding: 5px 8px; background: transparent; }
+.text-input:hover { border-color: var(--line); }
+.text-input:focus { border-color: var(--primary); outline: none; background: #fff; }
+.phase-name { font-weight: 700; font-size: 15px; flex: 1 1 220px; min-width: 160px; }
+
+.item-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--rc, var(--bar)); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+.item-row.flash { animation: flash 1.4s; }
+@keyframes flash { 0%, 50% { box-shadow: 0 0 0 3px rgba(36,86,211,.35); } 100% { box-shadow: none; } }
+.color-pick { display: inline-flex; align-items: center; gap: 0; }
+.swatch { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: none; cursor: pointer; }
+.swatch::-webkit-color-swatch-wrapper { padding: 2px; }
+.swatch::-webkit-color-swatch { border: none; border-radius: 3px; }
+.swatch::-moz-color-swatch { border: none; border-radius: 3px; }
+.swatch:not(.is-default) { border-color: var(--text); }
+.reset-color { font-size: 13px; padding: 4px 5px; }
+
+/* Menu de choix d'icône des jalons */
+.icon-pick-wrap { position: relative; display: inline-flex; }
+.icon-pick { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 4px 2px 2px; cursor: pointer; color: var(--rc, var(--accent)); line-height: 0; }
+.icon-pick:hover { border-color: var(--muted); }
+.icon-pick .caret { font-size: 10px; color: var(--muted); line-height: 1; }
+.icon-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(15, 30, 60, .15); padding: 4px; min-width: 190px; color: var(--rc, var(--accent)); }
+.icon-menu[hidden] { display: none; }
+.icon-opt { display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: none; padding: 5px 8px; border-radius: 6px; cursor: pointer; text-align: left; color: inherit; }
+.icon-opt span:last-child { color: var(--text); font-size: 13px; }
+.icon-opt .ms-icon { line-height: 0; }
+.icon-opt:hover { background: #f0f2f5; }
+.icon-opt.selected { background: #e5edfb; }
+.drag-handle { cursor: grab; color: #8a919c; font-size: 18px; font-weight: 700; letter-spacing: -3px; padding: 4px 10px 4px 4px; border-radius: 6px; user-select: none; line-height: 1; }
+.drag-handle:hover { background: #eef0f3; }
+.drag-handle:hover { color: var(--text); }
+.drag-handle:active { cursor: grabbing; }
+.item-row.dragging { opacity: .45; border-style: dashed; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.badge.task-b { background: #e5edfb; color: var(--primary); }
+.badge.ms-b { background: #fdeedf; color: #b85a14; }
+.item-name { flex: 1 1 220px; min-width: 150px; font-weight: 600; }
+.field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.field input[type=date] { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: #fff; color: var(--text); }
+input.invalid { border-color: var(--danger) !important; background: #fdecea !important; }
+.meta { font-size: 12px; color: var(--muted); }
+.dur-input { width: 70px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: #fff; color: var(--text); text-align: right; }
+.meta.warn { color: var(--danger); }
+.hint { color: var(--muted); font-size: 13px; padding: 8px 2px; }
+
+/* ---------- Vue « planning seul » (onglet séparé, index.html?view=planning) ---------- */
+.view-planning .view-hide { display: none !important; }
+.view-planning .planning-card { position: static; box-shadow: none; }
+.view-planning .planning-card::before { display: none; }
+.view-planning .chart-scroll { max-height: calc(100vh - 150px); }
+.view-planning .title-input { pointer-events: none; }
+
+/* ---------- Impression ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .topbar { position: static; border: none; }
+  .planning-card { position: static; box-shadow: none; }
+  .chart-scroll { max-height: none; }
+  main { padding: 0; }
+  .card { border: none; padding: 0; }
+  .chart-scroll { overflow: visible; border: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

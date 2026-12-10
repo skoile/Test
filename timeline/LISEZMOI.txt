@@ -1,0 +1,35 @@
+TIMELINE PERSO
+==============
+
+Installation (sur n'importe quel PC)
+------------------------------------
+1. Copiez le dossier « timeline » où vous voulez (clé USB, Documents, OneDrive...).
+2. Double-cliquez sur index.html : la page s'ouvre dans votre navigateur.
+   Aucune installation, aucune connexion Internet nécessaire.
+   Navigateurs testés : Edge, Chrome (Firefox fonctionne aussi).
+
+Le dossier contient :
+  index.html   la page
+  style.css    l'apparence
+  app.js       le fonctionnement (JavaScript pur, sans bibliothèque)
+
+Utilisation
+-----------
+- Partie haute : la frise (jalons en haut, axe du temps, phases avec leurs tâches).
+  Cliquer sur une tâche ou un jalon amène directement à sa ligne d'édition.
+- Partie basse : ajouter / modifier / supprimer les phases, les tâches et les jalons.
+  Les modifications apparaissent immédiatement sur la frise.
+- « Échelle » : ajuster à l'écran, ou afficher par jours / semaines / mois / années.
+
+Sauvegarde : IMPORTANT
+----------------------
+Les données sont enregistrées automatiquement DANS LE NAVIGATEUR de ce PC.
+Elles ne sont pas stockées dans le dossier.
+
+Pour transférer vos données sur un autre PC, ou pour en garder une copie de sécurité :
+  1. Cliquez sur « Exporter » : un fichier .json est téléchargé.
+  2. Copiez ce fichier avec le dossier (par exemple dans le dossier « timeline »).
+  3. Sur l'autre PC, ouvrez index.html, puis « Importer » et choisissez le fichier .json.
+
+Attention : vider les données de navigation du navigateur efface aussi la timeline.
+Exportez régulièrement.

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline perso</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">TL</div>
+  <input id="title" class="title-input" type="text" aria-label="Titre de la timeline" placeholder="Titre de la timeline">
+  <span id="status" class="status no-print"></span>
+</header>
+
+<main>
+  <!-- ===== Partie haute : visualisation ===== -->
+  <section class="card planning-card" id="planning">
+    <div class="card-head">
+      <h2>Planning</h2>
+      <button class="focus-pill" id="focus-pill" type="button" title="Revenir à l'affichage complet" hidden></button>
+      <div class="spacer"></div>
+      <label class="field no-print">Échelle
+        <select id="scale">
+          <option value="fit">Ajuster à l'écran</option>
+          <option value="day">Jours</option>
+          <option value="week">Semaines</option>
+          <option value="month">Mois</option>
+          <option value="year">Années</option>
+        </select>
+      </label>
+      <button class="btn no-print view-hide" id="btn-open-view" type="button" title="Ouvrir uniquement le planning dans un autre onglet (mis à jour automatiquement)">Ouvrir dans un onglet ↗</button>
+      <button class="btn no-print view-hide" id="btn-import" type="button">Importer</button>
+      <button class="btn no-print view-hide" id="btn-export" type="button">Exporter</button>
+      <button class="btn no-print" id="btn-print" type="button">Imprimer</button>
+      <button class="btn danger no-print view-hide" id="btn-clear" type="button">Tout effacer</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="chart-scroll" id="chart-scroll">
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <!-- ===== Partie basse : édition ===== -->
+  <section class="card no-print view-hide">
+    <div class="card-head">
+      <h2>Détail du planning</h2>
+      <div class="spacer"></div>
+      <button class="btn" id="btn-add-phase" type="button">+ Ajouter une phase</button>
+      <button class="btn" id="btn-add-ms" type="button">+ Ajouter un jalon</button>
+    </div>
+    <div id="editor"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
